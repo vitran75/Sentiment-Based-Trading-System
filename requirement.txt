@@ -1,0 +1,15 @@
+flask
+pandas
+numpy
+pytz
+matplotlib
+plotly
+requests
+beautifulsoup4
+lxml
+torch
+transformers
+sentencepiece
+tqdm
+yfinance
+python-dateutil

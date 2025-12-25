@@ -1,0 +1,24 @@
+# OS
+.DS_Store
+
+# Environment variables
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# IDEs
+.idea/
+.vscode/
+
+# Logs
+*.log
+# Reports / outputs
+report/
+
+# Large media
+*.mp4

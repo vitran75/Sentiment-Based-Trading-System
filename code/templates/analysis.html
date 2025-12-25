@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ ticker }} — Sentiment Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+        }
+        table.mystyle {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        table.mystyle th, table.mystyle td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        table.mystyle tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>{{ ticker }} — Sentiment Dashboard</h1>
+
+{% if error %}
+    <div class="card">
+        <h2>Error</h2>
+        <p>{{ error }}</p>
+    </div>
+{% else %}
+    <!-- Mean Sentiment -->
+    <div class="card">
+        <h2>FinBert Mean Sentiment Score</h2>
+        <p style="font-size: 20px; margin-top: 10px;">
+            {{ mean_sentiment }}
+        </p>
+    </div>
+    <div class ="card">
+        <h2>Lexicon Mean Sentiment</h2>
+        <p style="font-size: 20px; margin-top: 10px;">
+         {{ lex_mean }}
+    </div>
+
+    <div class ="card">
+        <h2>Ensemble Mean Sentiment</h2>
+        <p style="font-size: 20px; margin-top: 10px;">
+         {{ ensemble_mean }}
+    </div>
+
+
+    <!-- News Table -->
+    <div class="card">
+        <h2>News Headlines</h2>
+        {{ table | safe }}
+    </div>
+
+    <hr class="my-4">
+
+<h2 class="mt-4">Backtest Output Dataset</h2>
+<p class="text-muted">Signals generated from dynamic sentiment thresholds (BUY / SELL / HOLD).</p>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <div class="table-responsive">
+            {{ backtest_table | safe }}
+        </div>
+    </div>
+</div>
+
+{% endif %}
+<h2>Strategy vs Buy & Hold</h2>
+<img src="/static/{{ strategy_plot }}"
+     alt="Strategy Plot"
+     style="max-width:100%; border:1px solid #ccc; padding:10px;">
+
+
+<h2>{{ ticker }} Stock Price (Past 5 Days)</h2>
+<img src="/static/{{ price_plot }}"
+     alt="Price Plot"
+     style="max-width:100%; border:1px solid #ccc; padding:10px;">
+
+</body>
+</html>
